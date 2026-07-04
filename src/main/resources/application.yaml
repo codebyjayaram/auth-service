@@ -1,0 +1,69 @@
+server:
+  port: 8085   
+  servlet:
+    context-path: /authservice
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/personalhubmgmt?allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+security:
+  jwt:
+    secret: 4Dg8b9n6G1JQZJX2t2lP3d0fKc9v6d8xq0Lk5m3v2wA=
+    expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+
+logging:
+  level:
+    root: INFO
+    com.jram.auth_service: INFO
+  file:
+    name: logs/auth-service.log
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Authentication Service
+    version: ${APP_VERSION:0.0.1-SNAPSHOT}
+
+app:
+  security:
+    actuator-open: true
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99
+  prometheus:
+    metrics:
+      export:
+        enabled: true
