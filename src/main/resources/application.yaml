@@ -6,6 +6,9 @@ server:
 spring:
   application:
     name: auth-service
+  cloud:
+    discovery:
+      enabled: true
   datasource:
     url: jdbc:mysql://localhost:3306/personalhubmgmt?allowPublicKeyRetrieval=true&useSSL=false
     username: root
@@ -18,6 +21,15 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
 
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
 security:
   jwt:
     secret: 4Dg8b9n6G1JQZJX2t2lP3d0fKc9v6d8xq0Lk5m3v2wA=
@@ -25,11 +37,14 @@ security:
     refresh-expiration-ms: 604800000
 
 logging:
+  file:
+    path: ${LOG_PATH:${LOG_BASE_PATH:./logs}}
   level:
     root: INFO
-    com.jram.auth_service: INFO
-  file:
-    name: logs/auth-service.log
+    org.springframework: WARN
+    org.hibernate: WARN
+    org.apache.kafka: INFO
+    com.jram: DEBUG
 
 info:
   app:
@@ -38,6 +53,9 @@ info:
     version: ${APP_VERSION:0.0.1-SNAPSHOT}
 
 app:
+  encryption:
+    enabled: ${WEALTHTRACKER_ENCRYPTION_ENABLED:false}
+    key: ${WEALTHTRACKER_ENCRYPTION_KEY:}
   security:
     actuator-open: true
 
